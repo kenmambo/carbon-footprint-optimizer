@@ -1,0 +1,40 @@
+name: Deploy to Production
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Install uv
+      uses: astral-sh/setup-uv@v2
+    
+    - name: Install dependencies
+      run: uv sync
+    
+    - name: Run tests
+      run: uv run pytest tests/ -v
+    
+    - name: Build package
+      run: uv build
+    
+    - name: Publish to PyPI
+      env:
+        TWINE_USERNAME: __token__
+        TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
+      run: |
+        uv add --group dev twine
+        uv run twine upload dist/*
+    
+    - name: Deploy to production server
+      # This would typically involve deploying to your production environment
+      # For example, using SSH, Docker, or cloud deployment services
+      run: |
+        echo "Deploying to production..."
+        # Add your deployment commands here

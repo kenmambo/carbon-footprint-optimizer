@@ -1,0 +1,1 @@
+"""Core calculation and recommendation engine."""

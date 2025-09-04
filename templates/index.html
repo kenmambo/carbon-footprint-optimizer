@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}Carbon Footprint Optimizer - Track & Reduce Your Environmental Impact{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">
+                    Take Control of Your Carbon Footprint
+                </h1>
+                <p class="lead mb-4">
+                    Track, analyze, and optimize your environmental impact with data-driven recommendations. 
+                    Join thousands of users making a difference for our planet.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="/calculator" class="btn btn-light btn-lg">
+                        <i class="fas fa-calculator me-2"></i>
+                        Start Calculating
+                    </a>
+                    <a href="/api/docs" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-code me-2"></i>
+                        Explore API
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="text-center">
+                    <i class="fas fa-earth-americas" style="font-size: 12rem; opacity: 0.3;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="display-5 fw-bold mb-3">Why Carbon Footprint Optimizer?</h2>
+                <p class="lead">Our platform provides comprehensive tools to understand and reduce your environmental impact through science-based calculations and personalized recommendations.</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-chart-line feature-icon"></i>
+                        <h4>Comprehensive Tracking</h4>
+                        <p>Track emissions from transportation, energy, food, and consumption with detailed breakdowns and trend analysis.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-brain feature-icon"></i>
+                        <h4>AI-Powered Recommendations</h4>
+                        <p>Get personalized, data-driven recommendations to reduce your carbon footprint effectively and efficiently.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-globe feature-icon"></i>
+                        <h4>Global Impact</h4>
+                        <p>See how your efforts contribute to global climate goals and compare with regional and international averages.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <div class="card stats-card">
+                    <div class="stats-number">4.8t</div>
+                    <div class="text-muted">Global Average CO2e per Person</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card stats-card">
+                    <div class="stats-number">2.3t</div>
+                    <div class="text-muted">2030 Climate Target</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card stats-card">
+                    <div class="stats-number">1.0t</div>
+                    <div class="text-muted">2050 Net Zero Target</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card stats-card">
+                    <div class="stats-number">30%</div>
+                    <div class="text-muted">Average Reduction Potential</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="display-5 fw-bold mb-3">How It Works</h2>
+                <p class="lead">Simple steps to start reducing your environmental impact today.</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4 mb-4 text-center">
+                <div class="mb-3">
+                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <span class="fw-bold fs-4">1</span>
+                    </div>
+                </div>
+                <h4>Input Your Data</h4>
+                <p>Enter information about your transportation, energy use, diet, and consumption patterns using our comprehensive calculator.</p>
+            </div>
+            
+            <div class="col-md-4 mb-4 text-center">
+                <div class="mb-3">
+                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <span class="fw-bold fs-4">2</span>
+                    </div>
+                </div>
+                <h4>Get Analysis</h4>
+                <p>Receive detailed analysis of your carbon footprint with visualizations and comparisons to global averages.</p>
+            </div>
+            
+            <div class="col-md-4 mb-4 text-center">
+                <div class="mb-3">
+                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <span class="fw-bold fs-4">3</span>
+                    </div>
+                </div>
+                <h4>Take Action</h4>
+                <p>Implement personalized recommendations and track your progress over time as you reduce your environmental impact.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="bg-primary text-white py-5">
+    <div class="container text-center">
+        <h2 class="display-5 fw-bold mb-3">Ready to Make a Difference?</h2>
+        <p class="lead mb-4">Start tracking your carbon footprint today and join the movement toward a sustainable future.</p>
+        <a href="/calculator" class="btn btn-light btn-lg">
+            <i class="fas fa-leaf me-2"></i>
+            Calculate Your Footprint
+        </a>
+    </div>
+</section>
+{% endblock %}

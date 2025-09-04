@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block title %}Carbon Footprint Calculator{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0">
+                        <i class="fas fa-calculator me-2"></i>
+                        Carbon Footprint Calculator
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <p class="lead">Calculate your annual carbon footprint by providing information about your lifestyle and consumption patterns.</p>
+                    
+                    <form action="/submit-footprint" method="post" id="footprintForm">
+                        <!-- User Information -->
+                        <div class="mb-4">
+                            <h4><i class="fas fa-user me-2"></i>Personal Information</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="user_id" class="form-label">User ID (or create new)</label>
+                                    <input type="text" class="form-control" id="user_id" name="user_id" required placeholder="Enter your user ID">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Transportation Section -->
+                        <div class="mb-4">
+                            <h4><i class="fas fa-car me-2"></i>Transportation</h4>
+                            <p class="text-muted">Add your regular transportation methods</p>
+                            <div id="transportationSection">
+                                <div class="transportation-item border p-3 mb-3 rounded">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <label class="form-label">Mode of Transport</label>
+                                            <select class="form-select" name="transport_mode">
+                                                <option value="car_gasoline">Car (Gasoline)</option>
+                                                <option value="car_diesel">Car (Diesel)</option>
+                                                <option value="car_electric">Car (Electric)</option>
+                                                <option value="car_hybrid">Car (Hybrid)</option>
+                                                <option value="bus">Bus</option>
+                                                <option value="train">Train</option>
+                                                <option value="plane_domestic">Plane (Domestic)</option>
+                                                <option value="plane_international">Plane (International)</option>
+                                                <option value="motorcycle">Motorcycle</option>
+                                                <option value="bicycle">Bicycle</option>
+                                                <option value="walking">Walking</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Distance per trip (km)</label>
+                                            <input type="number" class="form-control" name="transport_distance" step="0.1" min="0">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Times per week</label>
+                                            <input type="number" class="form-control" name="transport_frequency" step="0.1" min="0">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-outline-primary" onclick="addTransportation()">
+                                <i class="fas fa-plus me-2"></i>Add Another Transportation Method
+                            </button>
+                        </div>
+
+                        <!-- Energy Section -->
+                        <div class="mb-4">
+                            <h4><i class="fas fa-bolt me-2"></i>Home Energy</h4>
+                            <p class="text-muted">Information about your home energy consumption</p>
+                            <div id="energySection">
+                                <div class="energy-item border p-3 mb-3 rounded">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <label class="form-label">Energy Source</label>
+                                            <select class="form-select" name="energy_source">
+                                                <option value="grid_electricity">Grid Electricity</option>
+                                                <option value="solar">Solar</option>
+                                                <option value="wind">Wind</option>
+                                                <option value="natural_gas">Natural Gas</option>
+                                                <option value="heating_oil">Heating Oil</option>
+                                                <option value="coal">Coal</option>
+                                                <option value="biomass">Biomass</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Monthly Consumption (kWh)</label>
+                                            <input type="number" class="form-control" name="energy_consumption" step="1" min="0">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Home Size (sqm)</label>
+                                            <input type="number" class="form-control" name="home_size" step="1" min="0">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-outline-primary" onclick="addEnergy()">
+                                <i class="fas fa-plus me-2"></i>Add Another Energy Source
+                            </button>
+                        </div>
+
+                        <!-- Food Section -->
+                        <div class="mb-4">
+                            <h4><i class="fas fa-utensils me-2"></i>Diet & Food</h4>
+                            <p class="text-muted">Your typical food consumption patterns</p>
+                            <div id="foodSection">
+                                <div class="food-item border p-3 mb-3 rounded">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <label class="form-label">Food Category</label>
+                                            <select class="form-select" name="food_category">
+                                                <option value="beef">Beef</option>
+                                                <option value="pork">Pork</option>
+                                                <option value="chicken">Chicken</option>
+                                                <option value="fish">Fish</option>
+                                                <option value="dairy">Dairy</option>
+                                                <option value="vegetables">Vegetables</option>
+                                                <option value="fruits">Fruits</option>
+                                                <option value="grains">Grains</option>
+                                                <option value="processed_food">Processed Food</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Servings per week</label>
+                                            <input type="number" class="form-control" name="food_servings" step="0.1" min="0">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Serving size (grams)</label>
+                                            <input type="number" class="form-control" name="food_serving_size" step="1" min="0" value="150">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-outline-primary" onclick="addFood()">
+                                <i class="fas fa-plus me-2"></i>Add Another Food Category
+                            </button>
+                        </div>
+
+                        <!-- Consumption Section -->
+                        <div class="mb-4">
+                            <h4><i class="fas fa-shopping-cart me-2"></i>Consumer Goods</h4>
+                            <p class="text-muted">Your spending on various consumer categories</p>
+                            <div id="consumptionSection">
+                                <div class="consumption-item border p-3 mb-3 rounded">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Category</label>
+                                            <select class="form-select" name="consumption_category">
+                                                <option value="clothing">Clothing</option>
+                                                <option value="electronics">Electronics</option>
+                                                <option value="furniture">Furniture</option>
+                                                <option value="books_media">Books & Media</option>
+                                                <option value="cosmetics">Cosmetics</option>
+                                                <option value="cleaning_supplies">Cleaning Supplies</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Monthly Spending (USD)</label>
+                                            <input type="number" class="form-control" name="consumption_spending" step="1" min="0">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-outline-primary" onclick="addConsumption()">
+                                <i class="fas fa-plus me-2"></i>Add Another Category
+                            </button>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-calculator me-2"></i>
+                                Calculate My Carbon Footprint
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function addTransportation() {
+    const section = document.getElementById('transportationSection');
+    const template = section.querySelector('.transportation-item').cloneNode(true);
+    template.querySelectorAll('input').forEach(input => input.value = '');
+    section.appendChild(template);
+}
+
+function addEnergy() {
+    const section = document.getElementById('energySection');
+    const template = section.querySelector('.energy-item').cloneNode(true);
+    template.querySelectorAll('input').forEach(input => input.value = '');
+    section.appendChild(template);
+}
+
+function addFood() {
+    const section = document.getElementById('foodSection');
+    const template = section.querySelector('.food-item').cloneNode(true);
+    template.querySelectorAll('input').forEach(input => {
+        if (input.name === 'food_serving_size') {
+            input.value = '150';
+        } else {
+            input.value = '';
+        }
+    });
+    section.appendChild(template);
+}
+
+function addConsumption() {
+    const section = document.getElementById('consumptionSection');
+    const template = section.querySelector('.consumption-item').cloneNode(true);
+    template.querySelectorAll('input').forEach(input => input.value = '');
+    section.appendChild(template);
+}
+
+// Form validation
+document.getElementById('footprintForm').addEventListener('submit', function(e) {
+    const userId = document.getElementById('user_id').value;
+    if (!userId.trim()) {
+        e.preventDefault();
+        alert('Please enter a User ID');
+        return;
+    }
+    
+    // Show loading state
+    const submitBtn = this.querySelector('button[type="submit"]');
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Calculating...';
+    submitBtn.disabled = true;
+});
+</script>
+{% endblock %}

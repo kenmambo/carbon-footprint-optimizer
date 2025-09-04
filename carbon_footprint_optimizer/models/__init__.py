@@ -1,0 +1,1 @@
+"""Core models for the carbon footprint optimizer."""
